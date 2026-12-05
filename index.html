@@ -250,17 +250,22 @@ Pendências do cliente: buscar PLACEHOLDER.
     .planos-nota{color:var(--claro-suave);font-size:.9375rem;margin-top:24px}
 
     /* Depoimentos */
-    .grade-depoimentos{display:grid;gap:16px;margin-top:32px;grid-template-columns:1fr}
-    @media (min-width:900px){.grade-depoimentos{grid-template-columns:repeat(3,1fr)}}
+    .grade-depoimentos{display:grid;gap:20px;margin-top:32px;grid-template-columns:minmax(0,1fr)}
+    @media (min-width:640px){.grade-depoimentos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (min-width:1000px){.grade-depoimentos{grid-template-columns:repeat(3,minmax(0,1fr))}}
     .depoimento{
+      display:flex;flex-direction:column;min-width:0;min-height:100%;
       background:#ffffff;border:1px solid var(--borda);border-radius:12px;padding:24px;
+      box-shadow:0 4px 16px rgba(0,0,0,.04);
       transition:transform .2s ease,box-shadow .2s ease;
     }
     .depoimento:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.08)}
     @media (prefers-reduced-motion: reduce){.depoimento:hover{transform:none;box-shadow:none}}
-    .depoimento .aspas{font-size:2.5rem;font-weight:700;color:var(--cor-marca);line-height:1;display:block}
-    .depoimento blockquote p{color:var(--texto-suave);font-size:1rem}
-    .depoimento figcaption{margin-top:16px;font-weight:700;font-size:.9375rem}
+    .depoimento .aspas{font-family:Georgia,serif;font-size:3rem;font-weight:500;color:var(--cor-marca);line-height:.75;display:block;margin-bottom:4px}
+    .depoimento h3{color:var(--tinta);font-size:1.125rem}
+    .depoimento .avaliacao-reservada{color:var(--texto-suave);font-size:.9375rem;line-height:1.55;margin-top:8px}
+    .avaliacoes-aviso{max-width:none;margin:24px 0 0;text-align:center;color:var(--texto-suave);font-size:.875rem}
+    .avaliacoes-google[hidden]{display:none}
 
     /* Sobre */
     .sobre-grade{display:grid;gap:32px;align-items:center}
@@ -456,7 +461,32 @@ Pendências do cliente: buscar PLACEHOLDER.
       </div>
     </section>
 
-    <!-- DEPOIMENTOS: seção ocultada de propósito. [PLACEHOLDER: pedir depoimento real ao cliente]. Nunca publicar depoimento inventado. -->
+    <!-- AVALIAÇÕES: publicar apenas conteúdo real autorizado e aprovado, respeitando LGPD, sigilo profissional e normas do CFN. -->
+    <section class="secao fundo-suave" id="avaliacoes" aria-labelledby="titulo-avaliacoes">
+      <div class="conteudo">
+        <h2 class="anima" id="titulo-avaliacoes" style="--i:0">Experiências que inspiram confiança</h2>
+        <p class="secao-intro anima" style="--i:1">Conheça as percepções de quem já passou pelo meu atendimento nutricional.</p>
+        <div class="grade-depoimentos">
+          <article class="depoimento anima" style="--i:2">
+            <span class="aspas" aria-hidden="true">“</span>
+            <h3>Qualidade, atenção e acolhimento</h3>
+            <p class="avaliacao-reservada">Espaço para avaliação real sobre a qualidade do atendimento, a atenção e o acolhimento.</p>
+          </article>
+          <article class="depoimento anima" style="--i:3">
+            <span class="aspas" aria-hidden="true">“</span>
+            <h3>Clareza nas orientações e profissionalismo</h3>
+            <p class="avaliacao-reservada">Espaço para avaliação real sobre a clareza das orientações e o profissionalismo.</p>
+          </article>
+          <article class="depoimento anima" style="--i:4">
+            <span class="aspas" aria-hidden="true">“</span>
+            <h3>Experiência na consulta e acompanhamento individualizado</h3>
+            <p class="avaliacao-reservada">Espaço para avaliação real sobre a experiência na consulta e a individualização do acompanhamento nutricional.</p>
+          </article>
+        </div>
+        <p class="avaliacoes-aviso anima" style="--i:5">Espaço reservado para avaliações reais, mediante autorização e aprovação da profissional.</p>
+        <a class="btn btn-contorno avaliacoes-google" hidden>Ver avaliações no Google</a>
+      </div>
+    </section>
 
     <!-- LOCALIZAÇÃO -->
     <!-- [PLACEHOLDER: confirmar horários de atendimento antes de exibir o card de horários] -->
